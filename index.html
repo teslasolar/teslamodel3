@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <title>Tesla WebLLM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Tesla WebLLM</h1>
+      <span id="status">Initializing&hellip;</span>
+    </header>
+
+    <div id="progress-wrap">
+      <div id="progress-bar"><div id="progress-fill"></div></div>
+      <div id="progress-text">Preparing model&hellip;</div>
+    </div>
+
+    <div id="model-select-wrap">
+      <label for="model-select">Model</label>
+      <select id="model-select"></select>
+      <button id="clear-btn" type="button" aria-label="Clear chat">Clear</button>
+    </div>
+
+    <div id="chat"></div>
+
+    <div id="input-wrap">
+      <textarea id="user-input" rows="1" placeholder="Type a message&hellip;" disabled></textarea>
+      <button id="send-btn" type="button" disabled>Send</button>
+      <button id="stop-btn" type="button">Stop</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
