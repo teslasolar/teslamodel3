@@ -1,7 +1,7 @@
 // app.js — Boot + wiring (thin entry point)
 // Composes store, engine, and UI components into #app.
 
-import { INIT_STATE } from "./lib/types.js";
+import { S, INIT_STATE } from "./lib/types.js";
 import { createStore } from "./lib/store.js";
 import { checkGPU, loadModel, chat, stop, resetChat } from "./lib/engine.js";
 import {
@@ -11,17 +11,17 @@ import {
 
 const store = createStore(INIT_STATE);
 
+// ── Mount components ──
+const app = document.getElementById("app");
+const chatPanel = ChatPanel(store);
+
 // ── Actions (bridge UI events → engine) ──
 const actions = {
   onSend:        (text) => chat(store, text),
   onStop:        ()     => stop(),
   onClear:       ()     => { resetChat(store); chatPanel._reset(); },
-  onModelChange: (id)   => loadModel(store, id),
+  onModelChange: (id)   => { chatPanel._reset(); loadModel(store, id); },
 };
-
-// ── Mount components ──
-const app = document.getElementById("app");
-const chatPanel = ChatPanel(store);
 
 [
   Header(store),
@@ -39,4 +39,6 @@ const chatPanel = ChatPanel(store);
 (async () => {
   const ok = await checkGPU(store);
   if (ok) await loadModel(store, store.get("modelId"));
-})();
+})().catch(err => {
+  store.set({ status: S.ERR, stText: err.message, stCls: "error" });
+});

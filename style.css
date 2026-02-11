@@ -93,7 +93,7 @@ header h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 .chat {
   flex: 1; overflow-y: auto; padding: 14px 16px;
   display: flex; flex-direction: column; gap: 10px;
-  -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 .chat:empty::after {
   content: "Send a message to start.";
@@ -130,7 +130,7 @@ header h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 .btn-send  { background: var(--ac); }
 .btn-send:active { background: var(--ac2); }
 .btn-send:disabled { opacity: .35; cursor: not-allowed; }
-.btn-stop  { background: var(--err); display: none; }
+.btn-stop  { background: var(--err); }
 .btn-stop:active { background: #dc2626; }
 
 /* ── Panels (shared) ── */
